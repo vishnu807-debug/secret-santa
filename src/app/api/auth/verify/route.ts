@@ -11,7 +11,7 @@ const Body = z.object({ token: z.string().min(20).max(200) });
 /** Exchange a magic-link token for a session. Each link works exactly once, within 15 minutes. */
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
-  if (!rateLimit(`verify-ip:${clientIp(req)}`, 30, 15 * 60_000)) throw new HttpError(429, "Too many attempts. Please wait.");
+  if (!(await rateLimit(`verify-ip:${clientIp(req)}`, 30, 15 * 60_000))) throw new HttpError(429, "Too many attempts. Please wait.");
   const { token } = Body.parse(await readJson(req));
   const tokenHash = hashToken(token);
   const now = new Date();

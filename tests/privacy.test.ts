@@ -24,7 +24,7 @@ import { GET as assignmentsGET } from "@/app/api/admin/assignments/route";
 import { GET as participantsGET } from "@/app/api/admin/participants/route";
 import { GET as auditGET } from "@/app/api/admin/audit/route";
 import { POST as drawPOST } from "@/app/api/admin/draw/route";
-import { GET as eventGET } from "@/app/api/admin/event/route";
+import { GET as eventGET, DELETE as eventDELETE } from "@/app/api/admin/event/route";
 import { createEmployees, createTestEvent, resetDb } from "./helpers";
 
 const BASE = "http://localhost:3000";
@@ -186,6 +186,19 @@ describe("access control", () => {
     expect(res.status).toBe(200);
     expect((await res.json()).assignments).toHaveLength(8);
     expect(await prisma.auditLog.count({ where: { action: "VIEW_ASSIGNMENTS" } })).toBe(1);
+  });
+
+  it("deleting an event needs the manager role and the exact name, and is audited", async () => {
+    await setupDrawn();
+    const empToken = await tokenFor(emps[0].id);
+    expect((await eventDELETE(req("/api/admin/event", { method: "DELETE", token: empToken, body: { confirmName: "Test Santa" } }))).status).toBe(403);
+    const admin = await prisma.admin.create({ data: { email: "m@acme.com", passwordHash: "x" } });
+    const { token } = await createSession("MANAGER", admin.id);
+    expect((await eventDELETE(req("/api/admin/event", { method: "DELETE", token, body: { confirmName: "wrong" } }))).status).toBe(400);
+    expect((await eventDELETE(req("/api/admin/event", { method: "DELETE", token, body: { confirmName: "Test Santa" } }))).status).toBe(200);
+    expect(await prisma.event.count()).toBe(0);
+    expect(await prisma.employee.count()).toBe(0);
+    expect(await prisma.auditLog.count({ where: { action: "EVENT_DELETED", eventId: null } })).toBe(1);
   });
 
   it("managers cannot use employee endpoints", async () => {

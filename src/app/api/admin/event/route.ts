@@ -57,3 +57,28 @@ export const PUT = handle(async (req: Request) => {
   });
   return json({ event: await prisma.event.findUnique({ where: { id: ev.id } }) });
 });
+
+/**
+ * Delete the current event and ALL its data (participants, results, messages).
+ * For starting over after a rehearsal. The manager must type the event name to confirm.
+ */
+export const DELETE = handle(async (req: Request) => {
+  const s = await requireManager(req);
+  const ev = await getCurrentEvent();
+  if (!ev) throw new HttpError(404, "No event");
+  const { confirmName } = (await readJson(req)) as { confirmName?: string };
+  if ((confirmName ?? "").trim() !== ev.name.trim()) throw new HttpError(400, "The name you typed doesn't match the event name.");
+  if (ev.status === "DRAWING") throw new HttpError(409, "The draw is running – try again in a minute.");
+  const counts = { employees: await prisma.employee.count({ where: { eventId: ev.id } }), assignments: await prisma.assignment.count({ where: { eventId: ev.id } }) };
+  await prisma.$transaction([
+    prisma.message.deleteMany({ where: { assignment: { eventId: ev.id } } }),
+    prisma.assignment.deleteMany({ where: { eventId: ev.id } }),
+    prisma.exclusionPair.deleteMany({ where: { eventId: ev.id } }),
+    prisma.employee.deleteMany({ where: { eventId: ev.id } }),
+    prisma.department.deleteMany({ where: { eventId: ev.id } }),
+    prisma.event.delete({ where: { id: ev.id } }),
+  ]);
+  // Kept (eventId null) so there is a permanent record of the deletion.
+  await audit(null, managerActor(s), "EVENT_DELETED", { name: ev.name, status: ev.status, ...counts });
+  return json({ ok: true });
+});

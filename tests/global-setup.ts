@@ -1,12 +1,15 @@
 import { execSync } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
 
-// Start every test run with a brand-new, empty test database file (prisma/test.db).
+/**
+ * Start every test run with an empty test database.
+ * Uses TEST_DATABASE_URL (default: a local Postgres database called santa_test).
+ * For safety it refuses any database whose name doesn't contain "test".
+ */
 export default function setup() {
-  for (const f of ["test.db", "test.db-journal"]) fs.rmSync(path.join(__dirname, "..", "prisma", f), { force: true });
-  execSync("npx prisma db push --skip-generate", {
-    stdio: "pipe",
-    env: { ...process.env, DATABASE_URL: "file:./test.db" },
-  });
+  const url = process.env.TEST_DATABASE_URL || "postgresql://santa:santa@localhost:5432/santa_test";
+  const name = new URL(url).pathname.slice(1);
+  if (!/test/i.test(name)) throw new Error(`Refusing to wipe "${name}": the test database name must contain "test".`);
+  const env = { ...process.env, DATABASE_URL: url, DIRECT_URL: url };
+  execSync("npx prisma db execute --stdin --schema prisma/schema.prisma", { input: "DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;", env, stdio: ["pipe", "ignore", "inherit"] });
+  execSync("npx prisma db push --skip-generate", { env, stdio: "ignore" });
 }

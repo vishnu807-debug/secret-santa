@@ -175,6 +175,8 @@ export function Overview({ tz }: { tz: string }) {
         )}
       </section>
 
+      <DangerZone eventName={event.name} onDeleted={() => { setAssignments(null); setMsg({ kind: "success", text: "The event was deleted. You can create a new one." }); load(); }} />
+
       <ConfirmDialog
         open={confirm === "run"}
         title="Run the draw now?"
@@ -337,5 +339,48 @@ function EventForm({ tz, event, onSaved }: { tz: string; event?: EventDTO; onSav
         {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       </div>
     </form>
+  );
+}
+
+function DangerZone({ eventName, onDeleted }: { eventName: string; onDeleted: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <section className="card space-y-3 border-santa-100" aria-labelledby="dz-h">
+      <h2 id="dz-h" className="h2 text-santa-800">Danger zone</h2>
+      <p className="text-sm text-stone-600">Delete this event and everything in it (participants, draw results, messages) – for example after a rehearsal. This can&apos;t be undone.</p>
+      {!open ? (
+        <button className="btn-danger" onClick={() => setOpen(true)}>Delete this event…</button>
+      ) : (
+        <form
+          className="space-y-3"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBusy(true);
+            setError("");
+            try {
+              await api("/api/admin/event", { method: "DELETE", body: { confirmName: typed } });
+              setOpen(false);
+              setTyped("");
+              onDeleted();
+            } catch (err) {
+              setError((err as Error).message);
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          <label className="label" htmlFor="dz-name">Type the event name <strong>{eventName}</strong> to confirm</label>
+          <input id="dz-name" className="input max-w-md" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+          <div className="flex gap-2">
+            <button type="button" className="btn-outline" onClick={() => setOpen(false)}>Cancel</button>
+            <button className="btn-primary" disabled={busy || typed.trim() !== eventName.trim()}>{busy ? "Deleting…" : "Delete event permanently"}</button>
+          </div>
+          {error && <Alert kind="error">{error}</Alert>}
+        </form>
+      )}
+    </section>
   );
 }

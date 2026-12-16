@@ -6,7 +6,8 @@ let running = false;
 
 /** Start the built-in "every minute" timer (used when the app runs on a normal server). */
 export function startScheduler() {
-  if (g.__santaScheduler || process.env.DISABLE_SCHEDULER === "1") return;
+  // On Vercel there is no always-running server: the every-minute timer is external (see HOSTING.md).
+  if (g.__santaScheduler || process.env.DISABLE_SCHEDULER === "1" || process.env.VERCEL) return;
   g.__santaScheduler = true;
 
   const tick = async () => {

@@ -32,3 +32,6 @@ export const POST = handle(async (req: Request) => {
     message: `Draw completed with ${out.participants} participants.${out.excluded ? ` ${out.excluded} did not join in time and were not included.` : ""}`,
   });
 });
+
+// Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.
+export const maxDuration = 60;

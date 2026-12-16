@@ -48,3 +48,6 @@ export const POST = handle(async (req: Request) => {
   if (body.sendInvite) await sendInvites(ev, [emp.id]);
   return json({ employee: { id: emp.id } }, 201);
 });
+
+// Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.
+export const maxDuration = 60;

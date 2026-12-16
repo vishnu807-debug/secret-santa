@@ -14,7 +14,9 @@ A simple, secure, phone-friendly Secret Santa website for your office (20–200 
 
 ---
 
-## Part 1: Try it on your own computer (about 15 minutes)
+> **Putting it online?** Follow **[HOSTING.md](HOSTING.md)**: click-by-click steps for Vercel + a free Neon database. You don't need Part 1 for that.
+
+## Part 1: Try it on your own computer (optional, about 20 minutes)
 
 ### Step 1: Install Node.js (once)
 
@@ -55,11 +57,14 @@ cp .env.example .env
 copy .env.example .env
 ```
 
-Open `.env` in any text editor (Notepad, TextEdit) and change at least `ADMIN_EMAIL` and `ADMIN_PASSWORD`. These are the Event Manager login details.
+Open `.env` in any text editor (Notepad, TextEdit) and change:
+
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD`: the Event Manager login.
+- `DATABASE_URL` and `DIRECT_URL`: the app needs a **Postgres** database. The easiest option is a free one from **https://neon.tech**: sign up, create a project called `santa-dev`, click **Connect**, copy the connection string (it starts with `postgresql://`), and paste it into **both** lines. Use a *separate* database from your live one.
 
 ### Step 4: Install and set up (once)
 
-This downloads the building blocks, creates an empty database and creates the manager account (no demo data):
+This downloads the building blocks, creates the tables in your database and creates the manager account (no demo data):
 
 ```bash
 npm run setup
@@ -71,10 +76,12 @@ npm run setup
 npm run demo
 ```
 
-This **wipes the local test database**, then creates:
+This **empties your local database** (it only works on a database on your own computer and refuses anything else, so it can never wipe the live data), then creates:
 - the Event Manager account (from your `.env`)
 - a demo event whose **draw runs automatically 5 minutes from now**
 - the 12 sample employees from `samples/sample-employees.csv`, in 3 departments. 11 of them have already "joined"; Yusuf Demir has not, so you can see how latecomers are handled.
+
+> `npm run demo` only works with a Postgres database **on your own computer** (`localhost`): it refuses to empty any database elsewhere. With a Neon database, use `npm run dev` instead, then log in as manager and create an event with the draw a few minutes ahead.
 
 Leave the terminal window open (the app runs as long as it is open). Then open **http://localhost:3000** in your browser.
 
@@ -105,7 +112,9 @@ npm run dev
 npm test
 ```
 
-This runs 72 checks, including:
+(The tests need their own empty Postgres database whose name contains "test". Set `TEST_DATABASE_URL` to it; they never touch any other database.)
+
+This runs 76 checks, including:
 - the draw algorithm, run **1,000+ times** for groups of 3, 4, 10, 57 and 200 people, with and without rules. Every run must give one single loop: everyone gives and receives exactly once, nobody gets themselves, no A↔B pairs, and all rules are respected.
 - the automatic draw can **never run twice**, even when triggered at the same moment from several places
 - **privacy**: an employee's data never includes anyone else's assignment, or their own Santa before reveal day; employees can't open manager pages; login links work once and expire
@@ -159,87 +168,19 @@ This runs 72 checks, including:
 
 ## Part 3: Going live
 
-You need two things for a real launch: **a server** and **a way to send email**.
+Follow **[HOSTING.md](HOSTING.md)**. It walks through Vercel (website), Neon (free Postgres database), email settings, and cron-job.org (the every-minute timer that triggers the automatic draw and reminders), plus a rehearsal before the real event.
 
-### Email (required for real use)
-
-Ask your IT team for SMTP details (Microsoft 365, Google Workspace, or a service such as SendGrid, Mailgun or Amazon SES) and fill them in `.env`:
-
-```
-SMTP_HOST="smtp.office365.com"
-SMTP_PORT="587"
-SMTP_USER="santa@yourcompany.com"
-SMTP_PASS="the-password"
-EMAIL_FROM="Secret Santa <santa@yourcompany.com>"
-APP_URL="https://santa.yourcompany.com"
-```
-
-`APP_URL` must be the real web address, because it is used in the email links.
-
-### Option A (recommended): a small Linux server (VPS)
-
-Works well with the built-in SQLite database. A server with 1 CPU and 1 GB of memory is plenty (for example DigitalOcean, Hetzner, AWS Lightsail, or a server from your IT team).
-
-1. On the server, install Node.js 22, copy this folder there, and create `.env` (as in Step 3) with your real values. Use a long random `CRON_SECRET`.
-2. Install, set up and build:
+Prefer your own server instead of Vercel? Any machine with Node.js 22 and a Postgres database works:
 
 ```bash
 npm run setup
 ```
 
 ```bash
-npm run build
+npm run build && npm start
 ```
 
-3. Keep the app running permanently with **pm2**:
-
-```bash
-npm install -g pm2
-```
-
-```bash
-pm2 start npm --name secret-santa -- start
-```
-
-```bash
-pm2 save && pm2 startup
-```
-
-4. Put it behind HTTPS. The simplest way is **Caddy**: install it, then use this one-line config file (`/etc/caddy/Caddyfile`), replacing the address with yours. Caddy gets the HTTPS certificate automatically.
-
-```
-santa.yourcompany.com {
-    reverse_proxy localhost:3000
-}
-```
-
-5. Back up `prisma/dev.db` (the whole database is that one file) once a day.
-
-> **Important:** run **only one** copy of the app on a VPS. The built-in scheduler is safe even with several copies (the draw can never run twice), but reminders could be sent by each copy's clock at nearly the same time. One copy is all an office of 200 needs.
-
-> Don't run `npm run demo` or `npm run db:reset` on the live server. They wipe the database.
-
-### Option B: Vercel (no server to manage)
-
-Vercel can't keep an SQLite file, so you need a free Postgres database (Vercel Postgres, Neon or Supabase):
-
-1. In `prisma/schema.prisma`, change `provider = "sqlite"` to `provider = "postgresql"`.
-2. In Vercel → Project → Settings → Environment Variables, add everything from `.env`, with `DATABASE_URL` set to your Postgres connection string and `DISABLE_SCHEDULER=1`.
-3. Deploy, then create the tables and the manager account once from your computer, with `DATABASE_URL` pointing at the Postgres database:
-
-```bash
-npx prisma db push
-```
-
-```bash
-npm run db:seed
-```
-
-4. The draw and reminders run through **Vercel Cron** (`vercel.json` calls `/api/cron` every minute, protected by `CRON_SECRET`). Every-minute cron jobs need a **Vercel Pro** plan; on the free plan, use a free external service such as cron-job.org to call `https://your-app/api/cron` every minute with the header `Authorization: Bearer <your CRON_SECRET>`.
-
-### Starting a real event
-
-`npm run setup` and `npm run db:seed` create **only** the manager account – no demo data. Log in as manager: the Overview page asks you to create your event (name, budget, dates). Then go to **Bulk upload** and upload your real employee file.
+Here the built-in timer runs inside the app, so cron-job.org isn't needed. Run only one copy of the app, and put HTTPS in front of it (for example with Caddy).
 
 ### Optional: AI "More ideas"
 
@@ -251,13 +192,13 @@ Put an Anthropic API key in `.env` as `ANTHROPIC_API_KEY="sk-ant-…"` and resta
 
 | Setting | What it does |
 |---|---|
-| `DATABASE_URL` | Where the data lives. Default `file:./dev.db` (a file in `prisma/`). |
+| `DATABASE_URL`, `DIRECT_URL` | The Postgres database. On Vercel these are filled in automatically when you connect Neon. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Manager login, created on first `npm run db:seed`. |
-| `APP_URL` | Public web address used in email links. |
+| `APP_URL` | Public web address used in email links. On Vercel, leave it out to use the project's address. |
 | `APP_TIMEZONE` | Time zone for showing dates (default `Asia/Dubai`). |
 | `SMTP_*`, `EMAIL_FROM` | Email sending. Leave `SMTP_HOST` empty to print emails in the terminal instead. |
-| `CRON_SECRET` | Password for `/api/cron` (only needed for Vercel or an external scheduler). |
-| `DISABLE_SCHEDULER` | Set to `1` to turn off the built-in every-minute timer (Vercel). |
+| `CRON_SECRET` | Password for `/api/cron`, the address the every-minute timer calls (needed on Vercel). |
+| `DISABLE_SCHEDULER` | Set to `1` to turn off the built-in every-minute timer (it is off automatically on Vercel). |
 | `ANTHROPIC_API_KEY` | Optional, enables "More ideas". |
 
 ## Troubleshooting

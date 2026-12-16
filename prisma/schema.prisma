@@ -12,18 +12,19 @@
 //   Session      a logged-in browser (manager or employee)
 //   MagicLink    one-time login links for employees (only a hash is stored)
 //
-// SQLite is used by default. To switch to Postgres, change `provider` to
-// "postgresql" and DATABASE_URL to your Postgres connection string.
-// SQLite has no enums, so "enum-like" fields are plain strings with the
-// allowed values listed in comments (and enforced in src/lib/constants.ts).
+// Database: Postgres (e.g. Neon on Vercel). DATABASE_URL is used by the app; DIRECT_URL
+// (a non-pooled connection) is used for creating/updating tables. scripts/vercel-build.mjs
+// and src/lib/db.ts fill DIRECT_URL in automatically from the Vercel/Neon settings.
+// "Enum-like" fields are plain strings; allowed values live in src/lib/constants.ts.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Event {
@@ -99,6 +100,7 @@ model Employee {
   joinedAt           DateTime? // first successful login
   profileCompletedAt DateTime?
   giftPurchased      Boolean   @default(false)
+  drawNotifiedAt     DateTime? // "draw is done" email sent (lets a cut-off batch resume)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -196,4 +198,13 @@ model MagicLink {
   createdAt  DateTime  @default(now())
 
   @@index([employeeId, createdAt])
+}
+
+// Rate limiting that works across many server copies (Vercel runs several at once).
+model RateLimitHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
 }

@@ -11,7 +11,7 @@
 import { prisma } from "./db";
 import { audit } from "./audit";
 import { emails } from "./email-templates";
-import { sendMany, sendEmail } from "./email";
+import { sendEmail } from "./email";
 import { createMagicLink } from "./magic";
 import { findInsertion, planRemoval, runDraw, type DrawParticipant, type DrawRules } from "./draw";
 import type { Event } from "@prisma/client";
@@ -92,7 +92,7 @@ export async function executeDraw(eventId: string, actor: string, mode: DrawMode
     await prisma.$transaction(async (tx) => {
       await tx.assignment.deleteMany({ where: { eventId } }); // only non-empty on redraw (Q&A threads reset too)
       await tx.assignment.createMany({ data: result.pairs.map((p) => ({ eventId, ...p })) });
-      await tx.employee.updateMany({ where: { eventId }, data: { giftPurchased: false } });
+      await tx.employee.updateMany({ where: { eventId }, data: { giftPurchased: false, drawNotifiedAt: null } });
       await tx.event.update({
         where: { id: eventId },
         data: { status: "DRAWN", drawnAt: new Date(), drawError: null, drawStartedAt: null },
@@ -106,8 +106,9 @@ export async function executeDraw(eventId: string, actor: string, mode: DrawMode
       );
     });
 
-    // 5. Notify (never include the giftee's name in an email).
-    await sendMany(participants.map((p) => emails.drawDone(p.email, p.name, ev)));
+    // 5. Notify (never include the giftee's name in an email). If the host cuts this request
+    //    short, the every-minute job sends whatever is left (see sendPendingDrawEmails).
+    await sendPendingDrawEmails(eventId);
     const notJoined = excluded.map((e) => ({ name: e.name, email: e.email }));
     for (const to of await managerEmails()) await sendEmail(emails.managerDrawSucceeded(to, ev, participants.length, notJoined));
 
@@ -228,7 +229,7 @@ async function sendInvite(employeeId: string, ev: Event) {
   const link = await createMagicLink(e.id, { skipRateLimit: true });
   await sendEmail(emails.invite(e.email, e.name, ev, link));
   await sendEmail(emails.drawDone(e.email, e.name, ev));
-  await prisma.employee.update({ where: { id: e.id }, data: { invitedAt: new Date() } });
+  await prisma.employee.update({ where: { id: e.id }, data: { invitedAt: new Date(), drawNotifiedAt: new Date() } });
 }
 
 /** Remove a person after the draw: their Santa now gifts their giftee. */
@@ -282,4 +283,31 @@ export async function lateRemove(
   });
   await sendEmail(emails.gifteeChanged(santa.email, santa.name, ev));
   return { status: "done", message: `${removed.name} was removed. Their Secret Santa (${santa.name}) now gifts their giftee and was notified.` };
+}
+
+/**
+ * Send "the draw is done" emails to participants who haven't had one yet.
+ * Each person is claimed first (drawNotifiedAt), so nobody is emailed twice even if
+ * two copies of the app run this at the same time. Called right after the draw and
+ * again every minute by the scheduled job, so a batch cut short by a timeout resumes.
+ */
+export async function sendPendingDrawEmails(eventId: string, limit = 150) {
+  const ev = await prisma.event.findUniqueOrThrow({ where: { id: eventId } });
+  if (ev.status !== "DRAWN" && ev.status !== "FINAL") return 0;
+  const pending = await prisma.employee.findMany({
+    where: { eventId, drawNotifiedAt: null, givingAssignment: { isNot: null } },
+    take: limit,
+    orderBy: { createdAt: "asc" },
+  });
+  let sent = 0;
+  const CONCURRENCY = 10;
+  for (let i = 0; i < pending.length; i += CONCURRENCY) {
+    await Promise.all(
+      pending.slice(i, i + CONCURRENCY).map(async (p) => {
+        const claim = await prisma.employee.updateMany({ where: { id: p.id, drawNotifiedAt: null }, data: { drawNotifiedAt: new Date() } });
+        if (claim.count === 1 && (await sendEmail(emails.drawDone(p.email, p.name, ev)))) sent++;
+      }),
+    );
+  }
+  return sent;
 }

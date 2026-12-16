@@ -8,7 +8,7 @@ import { prisma } from "./db";
 import { audit } from "./audit";
 import { emails } from "./email-templates";
 import { sendMany } from "./email";
-import { executeDraw, recoverStaleDraws } from "./draw-service";
+import { executeDraw, recoverStaleDraws, sendPendingDrawEmails } from "./draw-service";
 
 const DAY = 86_400_000;
 
@@ -37,6 +37,12 @@ export async function runScheduledJobs(now = new Date()) {
     }
 
     const drawn = ev.status === "DRAWN" || ev.status === "FINAL";
+
+    // 2b. Finish any "draw is done" emails a previous run didn't get to
+    if (drawn) {
+      const n = await sendPendingDrawEmails(ev.id);
+      if (n) log.push(`draw emails resumed ${ev.id}: ${n}`);
+    }
 
     // 3. Reminder 3 days before the exchange → participants who haven't marked "Gift purchased"
     if (drawn && now.getTime() >= ev.exchangeDate.getTime() - 3 * DAY && now < ev.exchangeDate && !ev.exchangeReminderSentAt) {

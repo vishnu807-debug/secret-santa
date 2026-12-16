@@ -23,3 +23,6 @@ export const POST = handle(async (req: Request, { params }: Ctx) => {
     throw new HttpError(409, (err as Error).message);
   }
 });
+
+// Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.
+export const maxDuration = 60;

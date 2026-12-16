@@ -8,7 +8,7 @@ import { buildAnonymousProfile, getMoreIdeas } from "@/lib/ai-ideas";
 export const POST = handle(async (req: Request) => {
   const s = await requireEmployee(req);
   if (!process.env.ANTHROPIC_API_KEY) throw new HttpError(404, "Not available");
-  if (!rateLimit(`ideas:${s.employeeId}`, 5, 60 * 60_000)) throw new HttpError(429, "You've asked for lots of ideas – try again in an hour.");
+  if (!(await rateLimit(`ideas:${s.employeeId}`, 5, 60 * 60_000))) throw new HttpError(429, "You've asked for lots of ideas – try again in an hour.");
   const me = await prisma.employee.findUniqueOrThrow({
     where: { id: s.employeeId },
     include: { event: true, givingAssignment: { include: { receiver: true } } },

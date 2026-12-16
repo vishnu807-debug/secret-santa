@@ -1,3 +1,4 @@
 {
-  "crons": [{ "path": "/api/cron", "schedule": "* * * * *" }]
+  "buildCommand": "node scripts/vercel-build.mjs",
+  "crons": [{ "path": "/api/cron", "schedule": "17 5 * * *" }]
 }

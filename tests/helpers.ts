@@ -11,6 +11,7 @@ export async function resetDb() {
   await prisma.auditLog.deleteMany();
   await prisma.event.deleteMany();
   await prisma.admin.deleteMany();
+  await prisma.rateLimitHit.deleteMany();
 }
 
 const DAY = 86_400_000;

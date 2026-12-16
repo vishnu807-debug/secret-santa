@@ -1,4 +1,7 @@
 import { PrismaClient } from "@prisma/client";
+import { normalizeDatabaseEnv } from "./db-env";
+
+normalizeDatabaseEnv();
 
 // Re-use one database client across hot reloads in development.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };

@@ -42,7 +42,7 @@ export function sessionCookieOptions(expiresAt: Date) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production" && (process.env.APP_URL ?? "").startsWith("https"),
+    secure: process.env.NODE_ENV === "production" && (!!process.env.VERCEL || (process.env.APP_URL ?? "").startsWith("https")),
     path: "/",
     expires: expiresAt,
   };

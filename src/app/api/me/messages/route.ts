@@ -16,7 +16,7 @@ const Body = z.object({ to: z.enum(["giftee", "santa"]), body: z.string().trim()
 export const POST = handle(async (req: Request) => {
   const s = await requireEmployee(req);
   const { to, body } = Body.parse(await readJson(req));
-  if (!rateLimit(`msg:${s.employeeId}`, 30, 60 * 60_000)) throw new HttpError(429, "That's a lot of messages – please try again later.");
+  if (!(await rateLimit(`msg:${s.employeeId}`, 30, 60 * 60_000))) throw new HttpError(429, "That's a lot of messages – please try again later.");
   const me = await prisma.employee.findUniqueOrThrow({
     where: { id: s.employeeId },
     include: { event: true, givingAssignment: true, receivingAssignment: { include: { messages: true } } },

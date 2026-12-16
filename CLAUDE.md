@@ -1,6 +1,6 @@
 # Secret Santa — project guide for Claude
 
-Office Secret Santa web app (20–200 employees). Next.js 16 App Router + TypeScript + Tailwind v4, Prisma 6 + SQLite (Postgres-ready), node-cron scheduler. The owner is **not a developer**: explain changes in plain language and give exact commands.
+Office Secret Santa web app (20–200 employees). Next.js 16 App Router + TypeScript + Tailwind v4, Prisma 6 + Postgres (Neon on Vercel), scheduler = node-cron on a normal server or external every-minute call to `/api/cron` on Vercel. The owner is **not a developer**: explain changes in plain language and give exact commands.
 
 Next.js 16 differs from older versions – read the bundled docs before using Next APIs:
 
@@ -8,16 +8,17 @@ Next.js 16 differs from older versions – read the bundled docs before using Ne
 
 ## Commands
 - `npm run dev` – dev server (http://localhost:3000); scheduler starts automatically
-- `npm test` – all tests (vitest; uses a throwaway `prisma/test.db`)
+- `npm test` – all tests (vitest; wipes and uses `TEST_DATABASE_URL`, default `postgresql://santa:santa@localhost:5432/santa_test`; refuses DB names without "test")
 - `npm run build` / `npm start` – production
 - `npm run demo` – reset local DB, seed demo data (draw in 5 min), start dev
-- `npm run db:push` / `npm run db:seed` / `npm run db:reset` (local SQLite only)
+- `npm run db:push` / `npm run db:seed` (admin only; `--demo` adds sample data) / `npm run db:reset` (localhost databases only)
 - `npm run demo:reveal` – demo only: pretend it's reveal day
 - `npx eslint src tests scripts prisma` / `npx tsc --noEmit`
-- Prisma refuses `--force-reset` when run by an AI agent; use `node scripts/reset-db.mjs` (deletes the local SQLite file only).
+- Prisma refuses `--force-reset` when run by an AI agent; `scripts/reset-db.mjs` drops the public schema of a **localhost** database only.
+- Hosting: Vercel + Neon, see `HOSTING.md`. `vercel.json` sets the build command to `scripts/vercel-build.mjs` (generate → `db push` (never with data loss) → seed admin → `next build`). `src/lib/db-env.ts` maps Neon/Vercel env names to `DATABASE_URL`/`DIRECT_URL`.
 
 ## Layout
-- `prisma/schema.prisma` – data model (Event, Department, Employee, ExclusionPair, Assignment, Message, AuditLog, Admin, Session, MagicLink). SQLite has no enums: allowed values are in `src/lib/constants.ts`.
+- `prisma/schema.prisma` – data model (Event, Department, Employee, ExclusionPair, Assignment, Message, AuditLog, Admin, Session, MagicLink). Enum-like fields are strings; allowed values are in `src/lib/constants.ts`. `RateLimitHit` backs the DB rate limiter (works across serverless instances).
 - `src/lib/draw.ts` – **pure** draw algorithm (single Hamiltonian cycle, crypto RNG, rules, late add/remove planning). No DB.
 - `src/lib/draw-service.ts` – DB side of the draw: atomic claim (`status SETUP→DRAWING` via conditional `updateMany`), save, audit, emails, late changes, lock.
 - `src/lib/jobs.ts` – everything automatic (draw, reminders, reveal email); each job claims a "sent once" flag. Called every minute by `src/lib/scheduler.ts` (started in `src/instrumentation.ts`) or `GET /api/cron` (Bearer `CRON_SECRET`).
@@ -38,6 +39,11 @@ Next.js 16 differs from older versions – read the bundled docs before using Ne
 6. Event status flow: SETUP → DRAWING → DRAWN → FINAL (BLOCKED when the auto draw fails). Settings editable only in SETUP/BLOCKED; redraw only in DRAWN.
 7. Gift catalogue: UAE-workplace appropriate (no alcohol, no pork, nothing overly personal) – enforced by a test.
 8. `tests/privacy.test.ts` and `tests/draw.test.ts` must stay green.
+
+## Serverless rules (Vercel)
+- No in-memory state for anything that matters (rate limits are in the DB; the built-in scheduler is skipped when `VERCEL` is set).
+- Long jobs must be resumable: "draw is done" emails use `Employee.drawNotifiedAt` and `sendPendingDrawEmails()` re-runs every minute.
+- Routes that send many emails export `maxDuration = 60`.
 
 ## Conventions
 - Validate input with zod; wrap route handlers in `handle()` from `src/lib/api.ts`; throw `HttpError` for expected errors.

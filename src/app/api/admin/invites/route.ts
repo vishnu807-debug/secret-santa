@@ -26,3 +26,6 @@ export const POST = handle(async (req: Request) => {
   await audit(ev.id, managerActor(s), "INVITES_SENT", { target, sent });
   return json({ sent });
 });
+
+// Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.
+export const maxDuration = 60;

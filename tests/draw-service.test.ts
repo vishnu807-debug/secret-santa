@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { prisma } from "@/lib/db";
 import { memoryOutbox } from "@/lib/email";
-import { executeDraw, lateAdd, lateRemove, lockResults } from "@/lib/draw-service";
+import { executeDraw, lateAdd, lateRemove, lockResults, sendPendingDrawEmails } from "@/lib/draw-service";
 import { runScheduledJobs } from "@/lib/jobs";
 import { createEmployees, createTestEvent, resetDb } from "./helpers";
 
@@ -217,5 +217,20 @@ describe("late changes", () => {
     expect(res2.status).toBe("needs_redraw");
     await assertSingleLoop(ev.id);
     expect(await prisma.assignment.count({ where: { eventId: ev.id } })).toBe(6);
+  });
+});
+
+describe("resumable draw emails", () => {
+  it("emails each participant exactly once, even if the first batch was cut short", async () => {
+    const ev = await createTestEvent({ joinDeadline: new Date(Date.now() - 2000), drawAt: new Date(Date.now() - 1000) });
+    await createEmployees(ev.id, 12);
+    await executeDraw(ev.id, "system", "auto");
+    // Simulate a timeout: pretend 5 people never got their email
+    const some = await prisma.employee.findMany({ where: { eventId: ev.id }, take: 5 });
+    await prisma.employee.updateMany({ where: { id: { in: some.map((e) => e.id) } }, data: { drawNotifiedAt: null } });
+    memoryOutbox.length = 0;
+    await Promise.all([runScheduledJobs(), sendPendingDrawEmails(ev.id), runScheduledJobs()]);
+    const to = memoryOutbox.filter((m) => m.subject.startsWith("The draw is done")).map((m) => m.to).sort();
+    expect(to).toEqual(some.map((e) => e.email).sort());
   });
 });

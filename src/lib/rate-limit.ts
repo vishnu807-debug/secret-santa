@@ -1,19 +1,18 @@
 /**
- * Simple in-memory rate limiter (per server process). Good enough for one office app
- * on one server; magic links additionally have a database-backed per-email limit.
+ * Rate limiting stored in the database, so it works even when the host runs many
+ * copies of the app at once (as Vercel does). Old entries are cleaned up as we go.
  */
-const buckets = new Map<string, number[]>();
+import { prisma } from "./db";
 
-export function rateLimit(key: string, max: number, windowMs: number): boolean {
-  const now = Date.now();
-  const hits = (buckets.get(key) ?? []).filter((t) => now - t < windowMs);
-  if (hits.length >= max) {
-    buckets.set(key, hits);
-    return false;
+export async function rateLimit(key: string, max: number, windowMs: number): Promise<boolean> {
+  const since = new Date(Date.now() - windowMs);
+  const count = await prisma.rateLimitHit.count({ where: { key, createdAt: { gt: since } } });
+  if (count >= max) return false;
+  await prisma.rateLimitHit.create({ data: { key } });
+  // Occasional cleanup of entries older than a day
+  if (Math.random() < 0.02) {
+    await prisma.rateLimitHit.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 86_400_000) } } }).catch(() => {});
   }
-  hits.push(now);
-  buckets.set(key, hits);
-  if (buckets.size > 10_000) for (const [k, v] of buckets) if (v.every((t) => now - t >= windowMs)) buckets.delete(k);
   return true;
 }
 

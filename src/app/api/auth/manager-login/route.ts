@@ -13,7 +13,7 @@ const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 10);
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
   const { email, password } = Body.parse(await readJson(req));
-  if (!rateLimit(`mgr-login:${clientIp(req)}`, 10, 15 * 60_000) || !rateLimit(`mgr-login-email:${email}`, 5, 15 * 60_000)) {
+  if (!(await rateLimit(`mgr-login:${clientIp(req)}`, 10, 15 * 60_000)) || !(await rateLimit(`mgr-login-email:${email}`, 5, 15 * 60_000))) {
     throw new HttpError(429, "Too many login attempts. Please wait 15 minutes.");
   }
   const admin = await prisma.admin.findUnique({ where: { email } });

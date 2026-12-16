@@ -15,7 +15,7 @@ const GENERIC = { ok: true, message: "If your email is on the Secret Santa list,
 
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
-  if (!rateLimit(`magic-ip:${clientIp(req)}`, 10, 15 * 60_000)) {
+  if (!(await rateLimit(`magic-ip:${clientIp(req)}`, 10, 15 * 60_000))) {
     throw new HttpError(429, "Too many requests. Please wait a few minutes and try again.");
   }
   const { email } = Body.parse(await readJson(req));

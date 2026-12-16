@@ -60,3 +60,6 @@ export const DELETE = handle(async (req: Request, { params }: Ctx) => {
   await audit(ev.id, managerActor(s), "EMPLOYEE_REMOVED", { employee: emp.email });
   return json({ ok: true });
 });
+
+// Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.
+export const maxDuration = 60;
