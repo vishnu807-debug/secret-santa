@@ -175,6 +175,8 @@ export function Overview({ tz }: { tz: string }) {
         )}
       </section>
 
+      <EmailCheck />
+
       <DangerZone eventName={event.name} onDeleted={() => { setAssignments(null); setMsg({ kind: "success", text: "The event was deleted. You can create a new one." }); load(); }} />
 
       <ConfirmDialog
@@ -381,6 +383,51 @@ function DangerZone({ eventName, onDeleted }: { eventName: string; onDeleted: ()
           {error && <Alert kind="error">{error}</Alert>}
         </form>
       )}
+    </section>
+  );
+}
+
+function EmailCheck() {
+  const [status, setStatus] = useState<{ mode: "smtp" | "console" | "memory"; host: string | null; from: string | null } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ kind: "success" | "error"; text: string } | null>(null);
+  useEffect(() => {
+    api<{ mode: "smtp" | "console" | "memory"; host: string | null; from: string | null }>("/api/admin/test-email").then(setStatus).catch(() => {});
+  }, []);
+  return (
+    <section className="card space-y-3" aria-labelledby="em-h">
+      <h2 id="em-h" className="h2">✉️ Email</h2>
+      {status?.mode === "console" && (
+        <Alert kind="warn">
+          <strong>Email is not connected.</strong> No emails are sent (they are only written to the server logs), so employees can&apos;t receive invites or login
+          links. Add the SMTP settings in Vercel → Settings → Environment Variables and redeploy.
+        </Alert>
+      )}
+      {status?.mode === "smtp" && (
+        <p className="text-sm text-stone-600">
+          Sending through <strong>{status.host}</strong>
+          {status.from ? <> as <strong>{status.from}</strong></> : null}. Send yourself a test to make sure it works.
+        </p>
+      )}
+      <button
+        className="btn-outline"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          setResult(null);
+          try {
+            const r = await api<{ ok: boolean; to?: string; error?: string }>("/api/admin/test-email", { body: {} });
+            setResult(r.ok ? { kind: "success", text: `Test email sent to ${r.to}. Check your inbox (and spam folder).` } : { kind: "error", text: r.error ?? "Failed" });
+          } catch (e) {
+            setResult({ kind: "error", text: (e as Error).message });
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? "Sending…" : "Send test email to me"}
+      </button>
+      {result && <Alert kind={result.kind}>{result.text}</Alert>}
     </section>
   );
 }

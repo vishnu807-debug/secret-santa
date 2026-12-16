@@ -27,7 +27,7 @@ const COLS: Array<[Field, string]> = [
   ["gender", "Gender"],
   ["ageRange", "Age Range"],
 ];
-interface Summary { added: number; updated: number; skipped: Row[]; invited: number }
+interface Summary { added: number; updated: number; skipped: Row[]; invited: number; inviteFailed?: number; inviteError?: string | null }
 
 function csvCell(v: string | number) {
   let s = String(v ?? "");
@@ -229,6 +229,12 @@ export function Upload() {
             <strong>{summary.added}</strong> added · <strong>{summary.updated}</strong> updated · <strong>{summary.skipped.length}</strong> skipped
             {summary.invited ? ` · ${summary.invited} invite(s) sent` : ""}
           </p>
+          {!!summary.inviteFailed && (
+            <Alert kind="error">
+              {summary.inviteFailed} invite email(s) could not be sent – those people stay “Not invited”. {summary.inviteError} Fix email, then use
+              “Invite everyone not yet invited” on the Participants page.
+            </Alert>
+          )}
           <div className="flex flex-wrap gap-2">
             {summary.skipped.length > 0 && (
               <button className="btn-outline" onClick={() => downloadErrorReport(summary.skipped)}>⬇ Download error report</button>

@@ -22,9 +22,9 @@ export const POST = handle(async (req: Request) => {
         ? { eventId: ev.id, joinedAt: null }
         : { eventId: ev.id, id: { in: ids ?? [] } };
   const list = await prisma.employee.findMany({ where, select: { id: true } });
-  const sent = await sendInvites(ev, list.map((e) => e.id));
-  await audit(ev.id, managerActor(s), "INVITES_SENT", { target, sent });
-  return json({ sent });
+  const r = await sendInvites(ev, list.map((e) => e.id));
+  await audit(ev.id, managerActor(s), "INVITES_SENT", { target, sent: r.sent, failed: r.failed });
+  return json(r);
 });
 
 // Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.

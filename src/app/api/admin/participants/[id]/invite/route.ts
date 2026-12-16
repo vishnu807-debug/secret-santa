@@ -12,7 +12,8 @@ export const POST = handle(async (req: Request, { params }: Ctx) => {
   const ev = await requireEvent();
   const emp = await prisma.employee.findFirst({ where: { id: (await params).id, eventId: ev.id } });
   if (!emp) throw new HttpError(404, "Employee not found");
-  await sendInvites(ev, [emp.id]);
+  const r = await sendInvites(ev, [emp.id]);
+  if (!r.sent) throw new HttpError(502, `The email to ${emp.email} could not be sent. ${r.error ?? ""}`);
   await audit(ev.id, managerActor(s), "INVITE_RESENT", { employee: emp.email });
   return json({ ok: true });
 });

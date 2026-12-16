@@ -45,8 +45,8 @@ export const POST = handle(async (req: Request) => {
     const result = await lateAdd(ev, emp.id, managerActor(s));
     return json({ employee: { id: emp.id }, lateChange: result }, 201);
   }
-  if (body.sendInvite) await sendInvites(ev, [emp.id]);
-  return json({ employee: { id: emp.id } }, 201);
+  const inv = body.sendInvite ? await sendInvites(ev, [emp.id]) : null;
+  return json({ employee: { id: emp.id }, inviteError: inv && !inv.sent ? inv.error : null }, 201);
 });
 
 // Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.

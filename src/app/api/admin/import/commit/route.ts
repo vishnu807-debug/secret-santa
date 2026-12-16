@@ -11,8 +11,16 @@ export const POST = handle(async (req: Request) => {
   assertUploadAllowed(ev);
   const { rows, sendInvites: invite } = RowsBody.parse(await readJson(req));
   const summary = await commitImport(ev.id, rows, managerActor(s));
-  const invited = invite ? await sendInvites(ev, summary.newEmployeeIds) : 0;
-  return json({ added: summary.added, updated: summary.updated, skipped: summary.skipped, invited, newEmployeeIds: summary.newEmployeeIds });
+  const inv = invite ? await sendInvites(ev, summary.newEmployeeIds) : { sent: 0, failed: 0, error: null };
+  return json({
+    added: summary.added,
+    updated: summary.updated,
+    skipped: summary.skipped,
+    invited: inv.sent,
+    inviteFailed: inv.failed,
+    inviteError: inv.error,
+    newEmployeeIds: summary.newEmployeeIds,
+  });
 });
 
 // Allow up to 60 seconds (draws and bulk emails to ~200 people) on serverless hosts.

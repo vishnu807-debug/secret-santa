@@ -99,8 +99,9 @@ export function Participants() {
               disabled={busy}
               onClick={() =>
                 run(async () => {
-                  const r = await api<{ sent: number }>("/api/admin/invites", { body: { target: "uninvited" } });
-                  setMsg({ kind: "success", text: `${r.sent} invite(s) sent.` });
+                  const r = await api<{ sent: number; failed: number; error: string | null }>("/api/admin/invites", { body: { target: "uninvited" } });
+                  if (r.failed) setMsg({ kind: "error", text: `${r.sent} invite(s) sent, ${r.failed} failed. ${r.error ?? ""}` });
+                  else setMsg({ kind: "success", text: `${r.sent} invite(s) sent.` });
                 })
               }
             >
@@ -214,9 +215,10 @@ export function Participants() {
             key={editing === "new" ? "new" : editing.id}
             initial={editing === "new" ? null : editing}
             drawn={!!drawn}
-            onDone={(text, late, created) => {
+            onDone={(text, late, created, inviteError) => {
               setEditing(null);
               if (late && created) handleLate(created, "add", late);
+              else if (inviteError) setMsg({ kind: "error", text: `${text.replace(" and invited", "")} but the invite email could not be sent. ${inviteError}` });
               else setMsg({ kind: "success", text });
               load();
             }}
@@ -272,7 +274,7 @@ function EmployeeForm({
 }: {
   initial: Participant | null;
   drawn: boolean;
-  onDone: (msg: string, late?: LateChange, created?: Participant) => void;
+  onDone: (msg: string, late?: LateChange, created?: Participant, inviteError?: string | null) => void;
 }) {
   const [f, setF] = useState({
     name: initial?.name ?? "",
@@ -300,9 +302,9 @@ function EmployeeForm({
             await api(`/api/admin/participants/${initial.id}`, { method: "PATCH", body: f });
             onDone(`${f.name} was updated.`);
           } else {
-            const r = await api<{ employee: { id: string }; lateChange?: LateChange }>("/api/admin/participants", { body: f });
+            const r = await api<{ employee: { id: string }; lateChange?: LateChange; inviteError?: string | null }>("/api/admin/participants", { body: f });
             const created = { id: r.employee.id, name: f.name } as Participant;
-            onDone(`${f.name} was added${f.sendInvite && !drawn ? " and invited" : ""}.`, r.lateChange, created);
+            onDone(`${f.name} was added${f.sendInvite && !drawn ? " and invited" : ""}.`, r.lateChange, created, r.inviteError);
           }
         } catch (err) {
           setError((err as Error).message);

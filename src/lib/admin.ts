@@ -3,7 +3,7 @@ import { prisma } from "./db";
 import { HttpError } from "./auth";
 import { getCurrentEvent } from "./event";
 import { createMagicLink } from "./magic";
-import { sendEmail } from "./email";
+import { trySendEmail } from "./email";
 import { emails } from "./email-templates";
 import { AGE_RANGES, GENDERS } from "./constants";
 import type { Event } from "@prisma/client";
@@ -50,18 +50,26 @@ export async function listParticipants(eventId: string) {
   }));
 }
 
+/** Email login links. Someone is marked "Invited" only when their email really went out. */
 export async function sendInvites(ev: Event, employeeIds: string[]) {
   let sent = 0;
+  let failed = 0;
+  let error: string | null = null;
   for (const id of employeeIds) {
     const e = await prisma.employee.findFirst({ where: { id, eventId: ev.id } });
     if (!e) continue;
     const link = await createMagicLink(e.id, { skipRateLimit: true });
-    if (await sendEmail(emails.invite(e.email, e.name, ev, link))) {
+    const r = await trySendEmail(emails.invite(e.email, e.name, ev, link));
+    if (r.ok) {
       await prisma.employee.update({ where: { id: e.id }, data: { invitedAt: new Date() } });
       sent++;
+    } else {
+      failed++;
+      error ??= r.error;
+      if (failed >= 3 && sent === 0) break; // email is clearly not working – stop trying the rest
     }
   }
-  return sent;
+  return { sent, failed, error };
 }
 
 const optionalEnum = <T extends readonly [string, ...string[]]>(vals: T) =>
