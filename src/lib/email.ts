@@ -4,7 +4,7 @@
  *  - SMTP_HOST empty        → printed to the terminal (handy for local testing: copy the magic link)
  *  - EMAIL_TRANSPORT=memory → kept in memory (used by automated tests)
  */
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 
 export interface Email {
   to: string;
@@ -16,7 +16,7 @@ export interface Email {
 /** Emails captured when EMAIL_TRANSPORT=memory (tests). */
 export const memoryOutbox: Email[] = [];
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 function getTransporter() {
   if (!transporter) {
     transporter = nodemailer.createTransport({

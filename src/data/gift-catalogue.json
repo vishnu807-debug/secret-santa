@@ -1,0 +1,2800 @@
+[
+ {
+  "id": "g001",
+  "name": "Insulated stainless steel water bottle",
+  "category": "Practical",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "fitness",
+   "outdoors",
+   "hiking",
+   "eco"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g002",
+  "name": "Travel organiser pouch set",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "travel",
+   "organisation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g003",
+  "name": "Leather card holder",
+  "category": "Practical",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "fashion",
+   "minimalist"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g004",
+  "name": "Compact travel umbrella",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 80,
+  "tags": [
+   "travel",
+   "practical"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g005",
+  "name": "Reusable coffee cup with lid",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 80,
+  "tags": [
+   "coffee",
+   "eco",
+   "caffeine"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g006",
+  "name": "Lunch box with insulated bag",
+  "category": "Practical",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "cooking",
+   "healthy",
+   "food"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g007",
+  "name": "Luggage tag and passport cover set",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "travel"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g008",
+  "name": "Car phone mount and organiser",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "cars",
+   "phone",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g009",
+  "name": "Cable organiser travel case",
+  "category": "Practical",
+  "priceMin": 35,
+  "priceMax": 80,
+  "tags": [
+   "tech",
+   "travel",
+   "organisation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g010",
+  "name": "Compact sewing and repair kit",
+  "category": "Practical",
+  "priceMin": 25,
+  "priceMax": 60,
+  "tags": [
+   "crafts",
+   "practical"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g011",
+  "name": "Microfibre gym towel",
+  "category": "Practical",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "fitness",
+   "swimming",
+   "beach"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g012",
+  "name": "Packing cubes set",
+  "category": "Practical",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "travel",
+   "organisation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g013",
+  "name": "Multi-tool pocket knife (gift box)",
+  "category": "Practical",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "outdoors",
+   "camping",
+   "diy"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g014",
+  "name": "Beach tote bag",
+  "category": "Practical",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "beach",
+   "swimming",
+   "travel"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g015",
+  "name": "Laptop sleeve",
+  "category": "Practical",
+  "priceMin": 70,
+  "priceMax": 180,
+  "tags": [
+   "tech",
+   "work"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g016",
+  "name": "Kitchen herb scissors and spice set",
+  "category": "Practical",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "cooking",
+   "food"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g017",
+  "name": "Picnic blanket (water-resistant)",
+  "category": "Practical",
+  "priceMin": 70,
+  "priceMax": 160,
+  "tags": [
+   "outdoors",
+   "family",
+   "desert",
+   "beach"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g018",
+  "name": "Electric milk frother",
+  "category": "Practical",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "coffee",
+   "caffeine"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g019",
+  "name": "Reusable shopping bag set",
+  "category": "Practical",
+  "priceMin": 25,
+  "priceMax": 60,
+  "tags": [
+   "eco",
+   "home"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g020",
+  "name": "Wallet-sized tracker tag",
+  "category": "Practical",
+  "priceMin": 90,
+  "priceMax": 160,
+  "tags": [
+   "tech",
+   "travel",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g021",
+  "name": "Hand cream and lip balm duo",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "skincare",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g022",
+  "name": "Desert camping lantern (LED)",
+  "category": "Practical",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "camping",
+   "desert",
+   "outdoors"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g023",
+  "name": "Prayer mat travel set",
+  "category": "Practical",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "travel",
+   "arabic culture"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g024",
+  "name": "Car sunshade with storage pouch",
+  "category": "Practical",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "cars"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g025",
+  "name": "Phone grip and stand",
+  "category": "Practical",
+  "priceMin": 25,
+  "priceMax": 60,
+  "tags": [
+   "phone",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g026",
+  "name": "Jigsaw puzzle (1000 pieces, UAE skyline)",
+  "category": "Fun",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "puzzles",
+   "family",
+   "art"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g027",
+  "name": "Card game for groups",
+  "category": "Fun",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "board games",
+   "games",
+   "family"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g028",
+  "name": "Mini desktop basketball game",
+  "category": "Fun",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "sports",
+   "games",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g029",
+  "name": "Rubik's-style speed cube",
+  "category": "Fun",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "puzzles",
+   "games"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g030",
+  "name": "Strategy board game",
+  "category": "Fun",
+  "priceMin": 100,
+  "priceMax": 250,
+  "tags": [
+   "board games",
+   "games"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g031",
+  "name": "Wooden brain-teaser puzzle set",
+  "category": "Fun",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "puzzles"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g032",
+  "name": "Football team scarf or mug",
+  "category": "Fun",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "football",
+   "sports"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g033",
+  "name": "Cricket mini bat (signature style)",
+  "category": "Fun",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "cricket",
+   "sports"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g034",
+  "name": "Instant camera film pack",
+  "category": "Fun",
+  "priceMin": 60,
+  "priceMax": 130,
+  "tags": [
+   "photography"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g035",
+  "name": "Paint-by-numbers kit",
+  "category": "Fun",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "art",
+   "painting",
+   "crafts"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g036",
+  "name": "Lego-style building set (botanical)",
+  "category": "Fun",
+  "priceMin": 120,
+  "priceMax": 250,
+  "tags": [
+   "building",
+   "plants",
+   "puzzles"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g037",
+  "name": "Funny desk sign",
+  "category": "Fun",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "humour",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g038",
+  "name": "Retro handheld game console",
+  "category": "Fun",
+  "priceMin": 100,
+  "priceMax": 220,
+  "tags": [
+   "gaming",
+   "games",
+   "retro"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g039",
+  "name": "Gaming mouse pad (XL)",
+  "category": "Fun",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "gaming",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g040",
+  "name": "Trivia quiz game",
+  "category": "Fun",
+  "priceMin": 50,
+  "priceMax": 110,
+  "tags": [
+   "board games",
+   "trivia",
+   "family"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g041",
+  "name": "Colouring book for adults with pencils",
+  "category": "Fun",
+  "priceMin": 50,
+  "priceMax": 110,
+  "tags": [
+   "art",
+   "drawing",
+   "relaxation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g042",
+  "name": "Arabic calligraphy starter kit",
+  "category": "Fun",
+  "priceMin": 60,
+  "priceMax": 160,
+  "tags": [
+   "calligraphy",
+   "art",
+   "arabic culture",
+   "writing"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g043",
+  "name": "Mini drone (beginner)",
+  "category": "Fun",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "tech",
+   "gadgets",
+   "photography"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g044",
+  "name": "Pet toy bundle",
+  "category": "Fun",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "pets",
+   "cats",
+   "dogs"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g045",
+  "name": "Personalised pet name tag",
+  "category": "Fun",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "pets",
+   "dogs",
+   "cats"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g046",
+  "name": "Vinyl-record style coaster set",
+  "category": "Fun",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "music",
+   "retro",
+   "home"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g047",
+  "name": "Movie night box (popcorn, sweets, film quiz)",
+  "category": "Fun",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "movies",
+   "snacks",
+   "sweets",
+   "sugar"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g048",
+  "name": "Cookbook of Emirati recipes",
+  "category": "Fun",
+  "priceMin": 70,
+  "priceMax": 160,
+  "tags": [
+   "cooking",
+   "books",
+   "arabic culture",
+   "food"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g049",
+  "name": "Mini Zen garden for the desk",
+  "category": "Fun",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "desk",
+   "relaxation",
+   "meditation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g050",
+  "name": "Magnetic dart board (safe)",
+  "category": "Fun",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "games",
+   "sports"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g051",
+  "name": "Cinema voucher for two",
+  "category": "Experience",
+  "priceMin": 70,
+  "priceMax": 150,
+  "tags": [
+   "movies"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g052",
+  "name": "Indoor skydiving voucher contribution",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "adventure",
+   "sports"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g053",
+  "name": "Desert safari voucher (shared)",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "desert",
+   "adventure",
+   "outdoors",
+   "travel"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g054",
+  "name": "Kayaking session voucher",
+  "category": "Experience",
+  "priceMin": 120,
+  "priceMax": 250,
+  "tags": [
+   "outdoors",
+   "beach",
+   "sports",
+   "swimming"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g055",
+  "name": "Cooking class voucher",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "cooking",
+   "food",
+   "baking"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g056",
+  "name": "Pottery workshop voucher",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "art",
+   "crafts"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g057",
+  "name": "Bowling session voucher",
+  "category": "Experience",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "games",
+   "sports",
+   "fun"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g058",
+  "name": "Escape room voucher",
+  "category": "Experience",
+  "priceMin": 100,
+  "priceMax": 220,
+  "tags": [
+   "puzzles",
+   "games",
+   "adventure"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g059",
+  "name": "Theme park day-pass contribution",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "adventure",
+   "family",
+   "fun"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g060",
+  "name": "Trampoline park voucher",
+  "category": "Experience",
+  "priceMin": 60,
+  "priceMax": 130,
+  "tags": [
+   "fitness",
+   "fun",
+   "family"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g061",
+  "name": "Climbing wall session voucher",
+  "category": "Experience",
+  "priceMin": 80,
+  "priceMax": 180,
+  "tags": [
+   "fitness",
+   "climbing",
+   "adventure"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g062",
+  "name": "Museum or gallery pass",
+  "category": "Experience",
+  "priceMin": 50,
+  "priceMax": 150,
+  "tags": [
+   "art",
+   "history",
+   "culture"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g063",
+  "name": "Yoga class pass (5 sessions)",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "yoga",
+   "fitness",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g064",
+  "name": "Coffee tasting workshop",
+  "category": "Experience",
+  "priceMin": 100,
+  "priceMax": 220,
+  "tags": [
+   "coffee",
+   "food",
+   "caffeine"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g065",
+  "name": "Photography walk workshop",
+  "category": "Experience",
+  "priceMin": 100,
+  "priceMax": 250,
+  "tags": [
+   "photography",
+   "outdoors",
+   "art"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g066",
+  "name": "Karting session voucher",
+  "category": "Experience",
+  "priceMin": 120,
+  "priceMax": 250,
+  "tags": [
+   "cars",
+   "sports",
+   "adventure"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g067",
+  "name": "Brunch voucher (alcohol-free)",
+  "category": "Experience",
+  "priceMin": 120,
+  "priceMax": 250,
+  "tags": [
+   "food",
+   "brunch"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g068",
+  "name": "Calligraphy workshop voucher",
+  "category": "Experience",
+  "priceMin": 120,
+  "priceMax": 250,
+  "tags": [
+   "calligraphy",
+   "art",
+   "arabic culture"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g069",
+  "name": "Aquarium entry voucher",
+  "category": "Experience",
+  "priceMin": 80,
+  "priceMax": 180,
+  "tags": [
+   "family",
+   "nature",
+   "fun"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g070",
+  "name": "Online course voucher",
+  "category": "Experience",
+  "priceMin": 80,
+  "priceMax": 250,
+  "tags": [
+   "learning",
+   "productivity",
+   "tech"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g071",
+  "name": "Audiobook subscription (3 months)",
+  "category": "Experience",
+  "priceMin": 70,
+  "priceMax": 150,
+  "tags": [
+   "books",
+   "reading",
+   "podcasts",
+   "audio"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g072",
+  "name": "Music streaming gift card",
+  "category": "Experience",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "music",
+   "audio"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g073",
+  "name": "Gaming store gift card",
+  "category": "Experience",
+  "priceMin": 50,
+  "priceMax": 200,
+  "tags": [
+   "gaming",
+   "games"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g074",
+  "name": "Bookstore gift card",
+  "category": "Experience",
+  "priceMin": 50,
+  "priceMax": 200,
+  "tags": [
+   "books",
+   "reading"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g075",
+  "name": "Spa treatment voucher contribution",
+  "category": "Experience",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "wellness",
+   "relaxation",
+   "skincare"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g076",
+  "name": "Premium dates gift box",
+  "category": "Food & treats",
+  "priceMin": 60,
+  "priceMax": 200,
+  "tags": [
+   "dates",
+   "food",
+   "arabic culture",
+   "healthy",
+   "sugar"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g077",
+  "name": "Stuffed dates with almonds",
+  "category": "Food & treats",
+  "priceMin": 70,
+  "priceMax": 180,
+  "tags": [
+   "dates",
+   "food",
+   "nuts",
+   "sweets",
+   "sugar"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g078",
+  "name": "Arabic coffee (gahwa) set with cardamom",
+  "category": "Food & treats",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "coffee",
+   "arabic culture",
+   "caffeine"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g079",
+  "name": "Specialty coffee beans sampler",
+  "category": "Food & treats",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "coffee",
+   "caffeine"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g080",
+  "name": "Loose-leaf tea collection",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "tea",
+   "caffeine"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g081",
+  "name": "Karak chai kit",
+  "category": "Food & treats",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "tea",
+   "caffeine",
+   "dairy",
+   "arabic culture"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g082",
+  "name": "Belgian chocolate box",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 150,
+  "tags": [
+   "chocolate",
+   "sweets",
+   "sugar",
+   "dairy"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g083",
+  "name": "Camel milk chocolate bars",
+  "category": "Food & treats",
+  "priceMin": 40,
+  "priceMax": 120,
+  "tags": [
+   "chocolate",
+   "sweets",
+   "sugar",
+   "dairy",
+   "arabic culture"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g084",
+  "name": "Baklava assortment",
+  "category": "Food & treats",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "sweets",
+   "nuts",
+   "sugar",
+   "gluten"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g085",
+  "name": "Kunafa-flavoured treats box",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "sweets",
+   "sugar",
+   "dairy",
+   "gluten"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g086",
+  "name": "Luqaimat mix and date syrup",
+  "category": "Food & treats",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "sweets",
+   "baking",
+   "arabic culture",
+   "sugar",
+   "gluten"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g087",
+  "name": "Honey tasting set (Sidr and wildflower)",
+  "category": "Food & treats",
+  "priceMin": 70,
+  "priceMax": 200,
+  "tags": [
+   "honey",
+   "healthy",
+   "food",
+   "sugar"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g088",
+  "name": "Healthy snack box (vegan)",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "healthy",
+   "snacks",
+   "vegan",
+   "nuts"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g089",
+  "name": "Nut-free snack hamper",
+  "category": "Food & treats",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "snacks",
+   "healthy"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g090",
+  "name": "Mixed roasted nuts gift tin",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "nuts",
+   "snacks"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g091",
+  "name": "Hot sauce trio",
+  "category": "Food & treats",
+  "priceMin": 40,
+  "priceMax": 90,
+  "tags": [
+   "spicy",
+   "cooking",
+   "food"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g092",
+  "name": "Spice blend collection (za'atar, sumac, baharat)",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "cooking",
+   "food",
+   "arabic culture"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g093",
+  "name": "Olive oil and balsamic gift set",
+  "category": "Food & treats",
+  "priceMin": 70,
+  "priceMax": 160,
+  "tags": [
+   "cooking",
+   "food",
+   "healthy"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g094",
+  "name": "Gourmet popcorn tins",
+  "category": "Food & treats",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "snacks",
+   "movies",
+   "sweets",
+   "sugar",
+   "dairy"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g095",
+  "name": "Macaron box",
+  "category": "Food & treats",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "sweets",
+   "sugar",
+   "nuts",
+   "dairy",
+   "baking"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g096",
+  "name": "Saffron and rose tea set",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "tea",
+   "arabic culture"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g097",
+  "name": "Matcha starter kit",
+  "category": "Food & treats",
+  "priceMin": 80,
+  "priceMax": 180,
+  "tags": [
+   "tea",
+   "healthy",
+   "caffeine"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g098",
+  "name": "Hot chocolate gift set",
+  "category": "Food & treats",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "chocolate",
+   "sweets",
+   "dairy",
+   "sugar"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g099",
+  "name": "Baking kit (cookies)",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "baking",
+   "cooking",
+   "sweets",
+   "gluten",
+   "sugar"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g100",
+  "name": "Dried fruit platter",
+  "category": "Food & treats",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "healthy",
+   "snacks",
+   "dates"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g101",
+  "name": "Wireless charging pad",
+  "category": "Desk & tech",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "tech",
+   "phone",
+   "gadgets",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g102",
+  "name": "Portable power bank (10,000 mAh)",
+  "category": "Desk & tech",
+  "priceMin": 70,
+  "priceMax": 160,
+  "tags": [
+   "tech",
+   "phone",
+   "travel",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g103",
+  "name": "Bluetooth mini speaker",
+  "category": "Desk & tech",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "music",
+   "audio",
+   "tech"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g104",
+  "name": "Wireless earbuds (budget)",
+  "category": "Desk & tech",
+  "priceMin": 100,
+  "priceMax": 250,
+  "tags": [
+   "music",
+   "audio",
+   "podcasts",
+   "running",
+   "tech"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g105",
+  "name": "Desk plant (low-maintenance succulent)",
+  "category": "Desk & tech",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "plants",
+   "gardening",
+   "desk",
+   "home"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g106",
+  "name": "Self-watering desk planter",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "plants",
+   "gardening",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g107",
+  "name": "LED desk lamp with USB port",
+  "category": "Desk & tech",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "desk",
+   "reading",
+   "tech"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g108",
+  "name": "Laptop stand (foldable)",
+  "category": "Desk & tech",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "desk",
+   "tech",
+   "productivity",
+   "ergonomics"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g109",
+  "name": "Ergonomic wrist rest set",
+  "category": "Desk & tech",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "desk",
+   "ergonomics",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g110",
+  "name": "Mechanical keyboard (compact)",
+  "category": "Desk & tech",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "tech",
+   "gaming",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g111",
+  "name": "Wireless mouse",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 140,
+  "tags": [
+   "tech",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g112",
+  "name": "Premium notebook and pen set",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 140,
+  "tags": [
+   "writing",
+   "stationery",
+   "journaling"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g113",
+  "name": "Fountain pen (beginner)",
+  "category": "Desk & tech",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "writing",
+   "stationery",
+   "calligraphy"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g114",
+  "name": "Weekly desk planner",
+  "category": "Desk & tech",
+  "priceMin": 30,
+  "priceMax": 80,
+  "tags": [
+   "productivity",
+   "stationery",
+   "organisation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g115",
+  "name": "Desk organiser (bamboo)",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "organisation",
+   "desk",
+   "eco"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g116",
+  "name": "Cable management kit",
+  "category": "Desk & tech",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "tech",
+   "organisation",
+   "desk"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g117",
+  "name": "Smart LED bulb",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "tech",
+   "home",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g118",
+  "name": "Mini projector for phones",
+  "category": "Desk & tech",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "movies",
+   "tech",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g119",
+  "name": "USB desk fan",
+  "category": "Desk & tech",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "desk",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g120",
+  "name": "Mug warmer",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "coffee",
+   "tea",
+   "desk",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g121",
+  "name": "Noise-cancelling headphones (entry level)",
+  "category": "Desk & tech",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "music",
+   "audio",
+   "podcasts",
+   "productivity",
+   "travel"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g122",
+  "name": "E-reader cover",
+  "category": "Desk & tech",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "reading",
+   "books",
+   "tech"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g123",
+  "name": "Book light (rechargeable)",
+  "category": "Desk & tech",
+  "priceMin": 30,
+  "priceMax": 80,
+  "tags": [
+   "reading",
+   "books"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g124",
+  "name": "Phone camera lens kit",
+  "category": "Desk & tech",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "photography",
+   "phone",
+   "gadgets"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g125",
+  "name": "Digital photo frame",
+  "category": "Desk & tech",
+  "priceMin": 150,
+  "priceMax": 300,
+  "tags": [
+   "photography",
+   "family",
+   "tech",
+   "home"
+  ],
+  "ages": [
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g126",
+  "name": "Scented soy candle",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 130,
+  "tags": [
+   "candles",
+   "home",
+   "relaxation",
+   "scent"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g127",
+  "name": "Bakhoor and oud incense set",
+  "category": "Wellness",
+  "priceMin": 60,
+  "priceMax": 200,
+  "tags": [
+   "scent",
+   "arabic culture",
+   "home"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g128",
+  "name": "Essential oil diffuser",
+  "category": "Wellness",
+  "priceMin": 80,
+  "priceMax": 180,
+  "tags": [
+   "relaxation",
+   "scent",
+   "home",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g129",
+  "name": "Yoga mat",
+  "category": "Wellness",
+  "priceMin": 70,
+  "priceMax": 200,
+  "tags": [
+   "yoga",
+   "fitness",
+   "wellness",
+   "meditation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g130",
+  "name": "Resistance bands set",
+  "category": "Wellness",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "fitness",
+   "gym",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g131",
+  "name": "Foam roller",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "fitness",
+   "running",
+   "recovery"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g132",
+  "name": "Massage ball set",
+  "category": "Wellness",
+  "priceMin": 30,
+  "priceMax": 80,
+  "tags": [
+   "fitness",
+   "recovery",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g133",
+  "name": "Running armband phone holder",
+  "category": "Wellness",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "running",
+   "fitness",
+   "phone"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g134",
+  "name": "Smart water bottle (hydration reminder)",
+  "category": "Wellness",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "fitness",
+   "healthy",
+   "tech"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g135",
+  "name": "Sleep mask and earplugs set",
+  "category": "Wellness",
+  "priceMin": 40,
+  "priceMax": 100,
+  "tags": [
+   "sleep",
+   "travel",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g136",
+  "name": "Weighted eye pillow",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 110,
+  "tags": [
+   "sleep",
+   "relaxation",
+   "meditation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g137",
+  "name": "Guided journal for gratitude",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 110,
+  "tags": [
+   "writing",
+   "journaling",
+   "wellness",
+   "meditation"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g138",
+  "name": "Herbal tea wellness set",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 110,
+  "tags": [
+   "tea",
+   "wellness",
+   "healthy"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g139",
+  "name": "Plant-based skincare set",
+  "category": "Wellness",
+  "priceMin": 70,
+  "priceMax": 180,
+  "tags": [
+   "skincare",
+   "wellness",
+   "vegan"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "female"
+ },
+ {
+  "id": "g140",
+  "name": "Beard care kit",
+  "category": "Wellness",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "grooming"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "male"
+ },
+ {
+  "id": "g141",
+  "name": "Grooming travel kit",
+  "category": "Wellness",
+  "priceMin": 60,
+  "priceMax": 150,
+  "tags": [
+   "grooming",
+   "travel"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "male"
+ },
+ {
+  "id": "g142",
+  "name": "Silk scrunchie and hair care set",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "hair",
+   "fashion"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "female"
+ },
+ {
+  "id": "g143",
+  "name": "Hand and foot spa set",
+  "category": "Wellness",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "skincare",
+   "relaxation",
+   "wellness"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g144",
+  "name": "Acupressure mat",
+  "category": "Wellness",
+  "priceMin": 80,
+  "priceMax": 180,
+  "tags": [
+   "wellness",
+   "relaxation",
+   "recovery"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g145",
+  "name": "Posture corrector",
+  "category": "Wellness",
+  "priceMin": 50,
+  "priceMax": 120,
+  "tags": [
+   "ergonomics",
+   "wellness"
+  ],
+  "ages": [
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g146",
+  "name": "Stress-relief desk toys set",
+  "category": "Wellness",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "relaxation",
+   "desk",
+   "fun"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g147",
+  "name": "Meditation app subscription",
+  "category": "Wellness",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "meditation",
+   "wellness",
+   "sleep"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g148",
+  "name": "Skipping rope (speed)",
+  "category": "Wellness",
+  "priceMin": 30,
+  "priceMax": 70,
+  "tags": [
+   "fitness",
+   "gym"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g149",
+  "name": "Cycling gloves and bottle cage",
+  "category": "Wellness",
+  "priceMin": 60,
+  "priceMax": 140,
+  "tags": [
+   "cycling",
+   "fitness",
+   "outdoors"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ },
+ {
+  "id": "g150",
+  "name": "Hiking daypack (packable)",
+  "category": "Wellness",
+  "priceMin": 80,
+  "priceMax": 200,
+  "tags": [
+   "hiking",
+   "outdoors",
+   "travel",
+   "camping"
+  ],
+  "ages": [
+   "20s",
+   "30s",
+   "40s",
+   "50s+"
+  ],
+  "gender": "any"
+ }
+]

@@ -1,0 +1,13 @@
+Employee Name*,Email*,Department*,Employee ID,Manager Email,Gender,Age Range
+Aisha Rahman,aisha.rahman@example.com,Finance,E1001,,Female,40s
+Omar Haddad,omar.haddad@example.com,Finance,E1002,aisha.rahman@example.com,Male,30s
+Priya Nair,priya.nair@example.com,Finance,E1003,aisha.rahman@example.com,Female,20s
+Daniel Costa,daniel.costa@example.com,Finance,E1004,aisha.rahman@example.com,,
+Fatima Al Mansoori,fatima.almansoori@example.com,Marketing,E2001,,Female,30s
+James Okafor,james.okafor@example.com,Marketing,E2002,fatima.almansoori@example.com,Male,20s
+Lina Yousef,lina.yousef@example.com,Marketing,E2003,fatima.almansoori@example.com,Prefer not to say,
+Rahul Mehta,rahul.mehta@example.com,Marketing,E2004,fatima.almansoori@example.com,Male,50s+
+Sara Kim,sara.kim@example.com,Engineering,E3001,,Female,30s
+Ahmed Saleh,ahmed.saleh@example.com,Engineering,E3002,sara.kim@example.com,Male,40s
+Maria Lopez,maria.lopez@example.com,Engineering,E3003,sara.kim@example.com,Female,20s
+Yusuf Demir,yusuf.demir@example.com,Engineering,E3004,sara.kim@example.com,Male,30s
