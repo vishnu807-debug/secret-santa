@@ -1,0 +1,199 @@
+// Secret Santa — database schema.
+//
+// Plain-language overview:
+//   Event        one Secret Santa round (name, budget, the five key dates, rule switches)
+//   Department   departments that employees belong to (auto-created on upload)
+//   Employee     a person taking part (profile + status flags)
+//   ExclusionPair a custom "A must not get B" rule
+//   Assignment   the result of the draw: giver -> receiver (one row per giver)
+//   Message      anonymous Q&A between a Santa and their giftee
+//   AuditLog     who did what, when (draws, redraws, imports, late changes…)
+//   Admin        the Event Manager account (email + hashed password)
+//   Session      a logged-in browser (manager or employee)
+//   MagicLink    one-time login links for employees (only a hash is stored)
+//
+// SQLite is used by default. To switch to Postgres, change `provider` to
+// "postgresql" and DATABASE_URL to your Postgres connection string.
+// SQLite has no enums, so "enum-like" fields are plain strings with the
+// allowed values listed in comments (and enforced in src/lib/constants.ts).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id            String   @id @default(cuid())
+  name          String
+  budgetMin     Int // AED
+  budgetMax     Int // AED
+  joinDeadline  DateTime
+  drawAt        DateTime
+  exchangeDate  DateTime
+  revealDate    DateTime
+
+  // SETUP    – collecting participants, settings editable
+  // DRAWING  – the draw is running right now (claim flag that makes the draw run only once)
+  // BLOCKED  – the automatic draw could not run (see drawError); fix and run again
+  // DRAWN    – assignments exist; settings frozen; redraw still possible
+  // FINAL    – manager locked the results; no more redraws
+  status        String   @default("SETUP")
+  drawStartedAt DateTime?
+  drawnAt       DateTime?
+  lockedAt      DateTime?
+  drawError     String?
+
+  // Exclusion rule switches
+  ruleNoSameDepartment Boolean @default(false)
+  ruleNoManagerReport  Boolean @default(false)
+
+  // "Sent once" markers for scheduled emails
+  drawReminderSentAt     DateTime?
+  exchangeReminderSentAt DateTime?
+  revealEmailSentAt      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  departments  Department[]
+  employees    Employee[]
+  exclusions   ExclusionPair[]
+  assignments  Assignment[]
+  auditLogs    AuditLog[]
+}
+
+model Department {
+  id        String     @id @default(cuid())
+  eventId   String
+  event     Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name      String
+  employees Employee[]
+
+  @@unique([eventId, name])
+}
+
+model Employee {
+  id           String     @id @default(cuid())
+  eventId      String
+  event        Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name         String
+  email        String // stored lower-case
+  employeeCode String? // "Employee ID" column from the upload
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  managerEmail String? // as uploaded (lower-case); used for the manager↔report rule
+
+  // Profile (all optional). Gender/age are used ONLY for gift suggestions.
+  gender    String? // MALE | FEMALE | UNDISCLOSED
+  ageRange  String? // 20s | 30s | 40s | 50s+ | UNDISCLOSED
+  interests String  @default("[]") // JSON array of tags
+  wishlist  String  @default("")
+  avoid     String  @default("") // dislikes, allergies…
+
+  // Status
+  invitedAt          DateTime?
+  joinedAt           DateTime? // first successful login
+  profileCompletedAt DateTime?
+  giftPurchased      Boolean   @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  givingAssignment    Assignment?     @relation("giver")
+  receivingAssignment Assignment?     @relation("receiver")
+  exclusionsAsGiver   ExclusionPair[] @relation("exclGiver")
+  exclusionsAsReceiver ExclusionPair[] @relation("exclReceiver")
+  magicLinks          MagicLink[]
+  sessions            Session[]
+
+  @@unique([eventId, email])
+  @@index([departmentId])
+}
+
+// Custom rule: `giver` must not be Secret Santa for `receiver`.
+model ExclusionPair {
+  id         String   @id @default(cuid())
+  eventId    String
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  giverId    String
+  giver      Employee @relation("exclGiver", fields: [giverId], references: [id], onDelete: Cascade)
+  receiverId String
+  receiver   Employee @relation("exclReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([giverId, receiverId])
+}
+
+// giverId and receiverId are each UNIQUE: nobody can give twice or receive twice,
+// enforced by the database itself as a last line of defence.
+model Assignment {
+  id         String    @id @default(cuid())
+  eventId    String
+  event      Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  giverId    String    @unique
+  giver      Employee  @relation("giver", fields: [giverId], references: [id], onDelete: Cascade)
+  receiverId String    @unique
+  receiver   Employee  @relation("receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+  messages   Message[]
+}
+
+model Message {
+  id           String     @id @default(cuid())
+  assignmentId String
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  fromRole     String // SANTA | GIFTEE
+  body         String
+  createdAt    DateTime   @default(now())
+
+  @@index([assignmentId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  eventId   String?
+  event     Event?   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  actor     String // "system" or "manager:<email>"
+  action    String // e.g. DRAW, REDRAW, LOCK, IMPORT, LATE_ADD …
+  details   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([eventId, createdAt])
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String    @default("Event Manager")
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+model Session {
+  id         String    @id @default(cuid())
+  tokenHash  String    @unique // SHA-256 of the cookie value; the raw token is never stored
+  role       String // MANAGER | EMPLOYEE
+  adminId    String?
+  admin      Admin?    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  employeeId String?
+  employee   Employee? @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+}
+
+model MagicLink {
+  id         String    @id @default(cuid())
+  employeeId String
+  employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([employeeId, createdAt])
+}
