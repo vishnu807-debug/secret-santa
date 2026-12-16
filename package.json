@@ -4,11 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint",
-    "db:reset": "node scripts/reset-db.mjs && tsx prisma/seed.ts",
-    "demo": "node scripts/reset-db.mjs && tsx prisma/seed.ts && next dev"
+    "lint": "eslint src tests scripts prisma",
+    "test": "vitest run",
+    "setup": "npm install && prisma db push && tsx prisma/seed.ts",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "node scripts/reset-db.mjs && tsx prisma/seed.ts --demo",
+    "demo": "node scripts/reset-db.mjs && tsx prisma/seed.ts --demo && next dev",
+    "demo:reveal": "tsx scripts/demo-reveal.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

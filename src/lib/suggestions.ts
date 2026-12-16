@@ -136,13 +136,16 @@ export function suggestGifts(g: GifteeProfile, budget: { min: number; max: numbe
     .filter((it) => it.priceMin <= budget.max && it.priceMax >= budget.min)
     .filter((it) => !isAvoided(it, g.avoid))
     .map((it) => {
-      const words = itemWords(it);
-      const hitInterests = [...interestWords].filter((w) => matches(words, w));
-      const hitWish = [...wishWords].filter((w) => matches(words, w));
+      // Positive matches use the curated tags only (item names would give false hits like
+      // "plant-based" → plants); the avoid-list above deliberately also checks names.
+      const tags = new Set(it.tags);
+      const hitInterests = [...interestWords].filter((w) => matches(tags, w));
+      const hitWish = [...wishWords].filter((w) => matches(tags, w));
       let score = hitInterests.length * 100 + hitWish.length * 120;
       if (g.ageRange && g.ageRange !== "UNDISCLOSED" && it.ages.includes(g.ageRange)) score += 10;
       const gender = g.gender === "MALE" ? "male" : g.gender === "FEMALE" ? "female" : null;
-      if (it.gender !== "any") score += gender && it.gender === gender ? 2 : -2; // light tie-breaker only
+      // Gender is a light tie-breaker only: items meant for the other gender drop slightly; nothing is boosted.
+      if (it.gender !== "any" && gender && it.gender !== gender) score -= 2;
       const hits = [...new Set([...hitWish, ...hitInterests])];
       return { it, score, why: hits.length ? `Matches: ${hits.join(", ")}` : null };
     })

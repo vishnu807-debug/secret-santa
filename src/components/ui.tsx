@@ -113,9 +113,13 @@ export function Modal({ open, title, children, onClose }: { open: boolean; title
 export function Countdown({ to, doneText = "Any moment now…" }: { to: string; doneText?: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0); // start after mount (avoids server/browser clock mismatch)
+    const t = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(t);
+    };
   }, []);
   if (now === null) return <span className="tabular-nums">…</span>;
   const ms = new Date(to).getTime() - now;

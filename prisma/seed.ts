@@ -1,6 +1,7 @@
 /**
  * Seed script: `npm run db:seed`
  *  - creates the Event Manager account from ADMIN_EMAIL / ADMIN_PASSWORD (first run only)
+ * With `--demo` (used by `npm run demo` / `npm run db:reset`) it ALSO:
  *  - creates a demo event whose draw runs 5 minutes from now (only if no event exists yet)
  *  - imports the 12 employees from samples/sample-employees.csv
  *  - marks 11 of them as "joined" so the automatic draw has participants
@@ -26,6 +27,11 @@ async function main() {
     console.log(`✔ Event Manager account created: ${email}`);
   } else {
     console.log(`• Event Manager account already exists: ${email}`);
+  }
+
+  if (!process.argv.includes("--demo")) {
+    console.log("✔ Setup done. Log in as manager and create your event: http://localhost:3000/admin/login");
+    return;
   }
 
   if (await prisma.event.count()) {

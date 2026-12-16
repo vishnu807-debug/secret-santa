@@ -5,6 +5,15 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // Pages load their data with `useEffect(() => { load() }, [load])`, where state is only set
+      // after an awaited network call. The rule can't see the await and flags it anyway.
+      "react-hooks/set-state-in-effect": "off",
+      // After login/logout we deliberately do a full page load so no previous user's data stays in memory.
+      "@next/next/no-location-assign-relative-destination": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
