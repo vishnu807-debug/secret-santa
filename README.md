@@ -207,3 +207,4 @@ Put an Anthropic API key in `.env` as `ANTHROPIC_API_KEY="sk-ant-…"` and resta
 - **The login link says "invalid or expired"**: links work once and only for 15 minutes. Request a new one at `/login`.
 - **The draw didn't run**: the Overview page shows the reason (for example, fewer than 3 people joined, or a rule makes it impossible). Fix it and press **Run draw now**. Make sure the app was running at the draw time. If not, it runs within a minute of starting again.
 - **Forgot the manager password**: put a new `ADMIN_PASSWORD` and a *new* `ADMIN_EMAIL` in `.env`, then run `npm run db:seed` to create an additional manager account.
+
